@@ -159,9 +159,9 @@ namespace Intento.SDK.Translate
             }
 
             // failover parameters
+            service.Failover = options.Failover;
             if (options.Failover)
             {
-                service.Failover = true;
                 service.FailoverList = options.FailoverList;
             }
 

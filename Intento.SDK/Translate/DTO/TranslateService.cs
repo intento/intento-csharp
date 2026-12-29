@@ -23,8 +23,11 @@ namespace Intento.SDK.Translate.DTO
         [JsonProperty("processing")]
         public TranslateProcessing Processing { get; set; }
 
-        [JsonProperty("failover")]
-        public bool Failover { get; set; }
+        /// <summary>
+        /// Null means "not set": the field is left out of the request and the API applies its own default
+        /// </summary>
+        [JsonProperty("failover", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? Failover { get; set; }
 
         [JsonProperty("failover_list")]
         public string[] FailoverList { get; set; }

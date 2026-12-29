@@ -5,6 +5,7 @@ using Intento.SDK.Tests.Sources;
 using Intento.SDK.Tests.Utils;
 using Intento.SDK.Translate.DTO;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
 namespace Intento.SDK.Tests
@@ -37,6 +38,19 @@ namespace Intento.SDK.Tests
             Assert.IsNotNull(dto);
             Assert.IsNotNull(dto.Auth);
             Assert.IsTrue(dto.Auth.Length == expectedLength);
+        }
+
+        [TestCase("{\"routing\":\"best\"}", null)]
+        [TestCase("{\"routing\":\"best\",\"failover\":false}", false)]
+        [TestCase("{\"routing\":\"best\",\"failover\":true}", true)]
+        public void TranslateServiceKeepsFailoverAsReceived(string json, bool? expected)
+        {
+            var dto = JsonConvert.DeserializeObject<TranslateService>(json);
+            Assert.AreEqual(expected, dto.Failover);
+
+            var roundTripped = JObject.Parse(JsonConvert.SerializeObject(dto));
+            Assert.AreEqual(expected, (bool?)roundTripped["failover"]);
+            Assert.AreEqual(expected.HasValue, roundTripped.ContainsKey("failover"));
         }
 
         [Test]
